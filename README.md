@@ -1,5 +1,7 @@
 # College Labs
 
+![Demo](docs/demo.gif)
+
 Lab programs from my B.Tech coursework.
 
 | Folder | Subject | Contents |
