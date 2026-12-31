@@ -1,6 +1,6 @@
 def kg_to_pounds():
     try: 
-        kilograms = int(input("Enter the weight in kilograms: "))      
+        kilograms = float(input("Enter the weight in kilograms: "))      
         pounds = kilograms * 2.20462     
         print(f"The weight in pounds is: {pounds:.2f}")   
     except ValueError: 

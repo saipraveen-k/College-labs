@@ -10,12 +10,18 @@ for(int i=0; i<SIZE; i++)
 void insert(int key)
 {
 int index = key % SIZE;
+int i = 0;
 
-while(hashTable[index]!=1)
+while(hashTable[(index + i) % SIZE] != -1)
 {
-index = (index + 1 )% SIZE;
+i++;
+if(i == SIZE)
+{
+printf("Hash table is full\n");
+return;
 }
-hashTable[index] = key;
+}
+hashTable[(index + i) % SIZE] = key;
 }
 
 

@@ -52,12 +52,14 @@ int main() {
         printf("2. Display\n");
         printf("3. Exit\n");
         printf("Enter your choice: ");
-        scanf("%d", &choice);
+        if (scanf("%d", &choice) != 1)
+            break;  // not a number, or no more input
 
         switch (choice) {
             case 1:
                 printf("Enter key to insert: ");
-                scanf("%d", &key);
+                if (scanf("%d", &key) != 1)
+                    return 1;
                 insert(key);
                 break;
 

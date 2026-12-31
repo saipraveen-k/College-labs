@@ -15,7 +15,7 @@ void insert(int key) {
     while(hashTable[(index + i*i) % SIZE] != -1) {
         i++;
         if(i == SIZE) {
-            printf("Hash table is full\n");
+            printf("No free slot found for %d\n", key);
             return;
         }
     }
