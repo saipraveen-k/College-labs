@@ -16,10 +16,10 @@ SELECT MIN(amount) FROM company;
 SELECT COUNT(*) FROM company;
 
 -- Find the sum of amount for each company
-SELECT companyn, SUM(amount) FROM company GROUP BY company;
+SELECT companyn, SUM(amount) FROM company GROUP BY companyn;
 
 -- Find the minimum amount for each company
-SELECT companyn, MIN(amount) FROM company GROUP BY company;
+SELECT companyn, MIN(amount) FROM company GROUP BY companyn;
 
 -- Find the maximum amount for each company
 SELECT companyn, MAX(amount) FROM company GROUP BY companyn;
