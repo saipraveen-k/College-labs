@@ -1,0 +1,35 @@
+name: Labs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  labs:
+    runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas matplotlib
+      - name: Compile the C and C++ programs
+        run: |
+          failed=0
+          for file in ADSAA/*.c; do gcc -o /tmp/lab "$file" -lm || { echo "::error::$file"; failed=1; }; done
+          for file in cpp/*.cpp; do g++ -o /tmp/lab "$file" || { echo "::error::$file"; failed=1; }; done
+          exit $failed
+      - name: Run the Python programs
+        run: |
+          failed=0
+          for file in python/*.py; do
+            echo "== $file"
+            printf '5\n3\n2\n1\n4\n' | timeout 60 python "$file" || { echo "::error::$file"; failed=1; }
+          done
+          exit $failed
